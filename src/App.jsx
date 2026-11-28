@@ -10,6 +10,7 @@ import ExportPreview from "./components/ExportPreview";
 import MobileViewSwitch from "./components/MobileViewSwitch";
 
 import { createRelation, normalizeRelation } from "./utils/createRelation";
+import { isWebKitBrowser } from "./utils/browser";
 import {
   DEFAULT_LAYOUT_PRESET,
   isLayoutPreset,
@@ -384,7 +385,13 @@ function App() {
 
     const element = exportPreviewRef.current;
 
+    // Safari の高画質だけ、撮るあいだ書き出し用の写しから影を外す（フェーズ17）。
+    // 2倍に引き伸ばすと影が右へずれ、カードの右に黒っぽい帯が出るため。
+    // 理由の詳しい説明は utils/browser.js、外し方は exportPreview.css。
+    const dropShadows = highQuality && isWebKitBrowser();
+
     setIsExporting(true);
+    if (dropShadows) element.classList.add("export-noshadow");
 
     try {
       await waitUntilReadyToCapture(element);
@@ -448,6 +455,7 @@ function App() {
       console.error(error);
       alert("PNG保存に失敗しました。");
     } finally {
+      element.classList.remove("export-noshadow");
       setIsExporting(false);
     }
   }

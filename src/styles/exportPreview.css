@@ -41,6 +41,20 @@
 
 }
 
+/* Safari の高画質書き出しのときだけ、影をすべて外す（フェーズ17）。
+   WebKit は2倍に引き伸ばして描くと CSS の影の位置がずれ、白いカードの右に
+   黒っぽい帯が出るため（理由は utils/browser.js）。
+   クラスは App.jsx の savePng が撮っているあいだだけ付ける。 */
+.export-pc.export-noshadow,
+.export-pc.export-noshadow *,
+.export-pc.export-noshadow *::before,
+.export-pc.export-noshadow *::after{
+
+    box-shadow:none !important;
+    text-shadow:none !important;
+
+}
+
 .export-pc .subInfo{
 
     text-align:left;
